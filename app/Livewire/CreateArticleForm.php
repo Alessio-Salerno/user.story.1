@@ -3,8 +3,9 @@
 namespace App\Livewire;
 
 use App\Models\Article;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 
 class CreateArticleForm extends Component
 {
@@ -38,8 +39,12 @@ class CreateArticleForm extends Component
         $this->reset(['title', 'description', 'price', 'category_id']);
     }
 
-    public function render()
-    {
-        return view('livewire.create-article-form');
-    }
+            public function render()
+            {
+                return view('livewire.create-article-form', [
+                    'categories' => Category::all(),
+                ]);
+            }
+
+
 }
